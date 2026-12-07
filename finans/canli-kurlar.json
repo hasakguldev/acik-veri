@@ -1,15 +1,15 @@
 {
-  "son_guncelleme": "2026-12-04T23:02:05Z",
+  "son_guncelleme": "2026-12-07T18:45:00Z",
   "kaynak": "Yahoo Finance",
   "kurlar": {
-    "USDTRY": 50.9624,
-    "EURTRY": 55.1637,
-    "GBPTRY": 66.1692,
-    "GOLD": 3820.1001,
-    "SILVER": 46.5,
-    "BTC": 45909.9414,
-    "BIST100": 10922.46,
-    "GRAM_ALTIN": 6259.15,
-    "GRAM_GUMUS": 76.19
+    "USDTRY": 51.0045,
+    "EURTRY": 55.5101,
+    "GBPTRY": 66.3338,
+    "GOLD": 3790.3999,
+    "SILVER": 45.13,
+    "BTC": 47860.0312,
+    "BIST100": 10692.3701,
+    "GRAM_ALTIN": 6215.62,
+    "GRAM_GUMUS": 74.01
   }
 }
