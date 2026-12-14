@@ -1,0 +1,126 @@
+// Pingel ortak uygulama duyuru bandı giriş noktası.
+import {
+  duyuruKapaliMi,
+  duyuruKapatildiKaydet,
+  grubaKatildiKaydet,
+  grubaKatildiMi,
+  guncelKatalogYukle,
+  guvenliRenk,
+  siteKimliginiBul,
+  yerelUygulamaIciMi,
+} from './veri.mjs';
+import { bantStilOlustur } from './stil-bant.mjs';
+import { modalStilOlustur } from './stil-modal.mjs';
+import { modalIcerikDoldur, ustBantOlustur } from './arayuz.mjs';
+
+export function baslat(varsayilanKatalog) {
+  if (typeof window === 'undefined' || typeof document === 'undefined') return;
+  if (window.__pingelUygulamaBandi) return;
+  if (yerelUygulamaIciMi(window)) return;
+  window.__pingelUygulamaBandi = true;
+
+  const betik = document.currentScript || document.querySelector('script[data-uygulama]');
+
+  const kur = async () => {
+    const katalog = await guncelKatalogYukle(varsayilanKatalog);
+    const siteId = siteKimliginiBul(betik, document, window.location, katalog) || katalog.uygulamalar[0]?.id;
+    if (!siteId || duyuruKapaliMi(siteId)) return;
+
+    const aktifUygulama =
+      katalog.uygulamalar.find((u) => u.id === siteId) || katalog.uygulamalar[0];
+    if (!aktifUygulama) return;
+
+    const host = document.createElement('div');
+    host.id = 'pingel-uygulama-bandi';
+    const shadow = host.attachShadow({ mode: 'open' });
+
+    const r1 = guvenliRenk(aktifUygulama.renk, '#4F46E5');
+    const r2 = guvenliRenk(aktifUygulama.renk2, '#7C3AED');
+    const stil = document.createElement('style');
+    stil.textContent = bantStilOlustur(r1, r2) + '\n' + modalStilOlustur();
+    shadow.appendChild(stil);
+
+    let secili = aktifUygulama;
+    let katildi = grubaKatildiMi();
+
+    const kaplama = document.createElement('div');
+    kaplama.className = 'kaplama';
+    kaplama.hidden = true;
+    const modal = document.createElement('div');
+    modal.className = 'modal';
+    modal.setAttribute('role', 'dialog');
+    modal.setAttribute('aria-modal', 'true');
+    modal.setAttribute('aria-labelledby', 'pingel-modal-baslik');
+    kaplama.appendChild(modal);
+
+    let sonTetik = null;
+
+    const modalCiz = () => {
+      modalIcerikDoldur(modal, {
+        katalog,
+        secili,
+        katildi,
+        onKapat: modalKapat,
+        onGrubaTikla: () => {
+          grubaKatildiKaydet();
+          katildi = true;
+          modalCiz();
+        },
+        onUygulamaSec: (u) => {
+          secili = u;
+          modalCiz();
+          modal.scrollTop = 0;
+        },
+      });
+    };
+
+    const modalAc = () => {
+      secili = aktifUygulama;
+      katildi = grubaKatildiMi();
+      modalCiz();
+      kaplama.hidden = false;
+      document.documentElement.style.overflow = 'hidden';
+      const kapatBtn = modal.querySelector('.modal-kapat');
+      if (kapatBtn) kapatBtn.focus();
+    };
+
+    const modalKapat = () => {
+      kaplama.hidden = true;
+      document.documentElement.style.overflow = '';
+      if (sonTetik) sonTetik.focus();
+    };
+
+    kaplama.addEventListener('click', (e) => {
+      if (e.target === kaplama) modalKapat();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !kaplama.hidden) modalKapat();
+    });
+
+    const { bant, tetik } = ustBantOlustur({
+      katalog,
+      aktifUygulama,
+      onAc: modalAc,
+      onKapat: () => {
+        duyuruKapatildiKaydet(siteId);
+        host.remove();
+      },
+    });
+    sonTetik = tetik;
+
+    shadow.appendChild(bant);
+    shadow.appendChild(kaplama);
+
+    const ekle = () => {
+      if (document.body) {
+        document.body.prepend(host);
+      }
+    };
+
+    if (document.body) ekle();
+    else document.addEventListener('DOMContentLoaded', ekle, { once: true });
+  };
+
+  kur();
+}

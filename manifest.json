@@ -137,6 +137,15 @@
         "pk"
       ],
       "update": "Aylık GitHub Action (adres-guncelle.yml) PTT listesinden yeniler"
+    },
+    "uygulamalar": {
+      "name": "Pingel Mobil Uygulama Kataloğu ve Ortak Duyuru Bandı",
+      "description": "Tüm Pingel web sitelerinde kullanılan ortak Android uygulama duyuru bandı, kapalı test Google Grubu akışı ve çapraz tanıtım kataloğu.",
+      "basePath": "uygulamalar/",
+      "files": [
+        "katalog.json",
+        "duyuru-bandi.js"
+      ]
     }
   }
 }

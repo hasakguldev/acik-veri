@@ -1,0 +1,104 @@
+{
+  "surum": "1.0.0",
+  "guncelleme": "2026-12-15",
+  "cdnKok": "https://cdn.jsdelivr.net/gh/hasakguldev/acik-veri@main",
+  "yedekKok": "https://raw.githubusercontent.com/hasakguldev/acik-veri/main",
+  "grup": {
+    "ad": "Pingel Erken Erişim",
+    "eposta": "pingel-test@googlegroups.com",
+    "url": "https://groups.google.com/g/pingel-test"
+  },
+  "uygulamalar": [
+    {
+      "id": "imposterspy",
+      "ad": "Imposter Spy: Party Game",
+      "kisaAd": "Imposter Spy",
+      "altBaslik": "Arkadaşlarla tek telefondan oynanan gizli casus parti oyunu",
+      "paket": "com.hasakgul.imposterspy",
+      "durum": "uretim",
+      "webUrl": "https://play.google.com/store/apps/details?id=com.hasakgul.imposterspy",
+      "alanAdlari": [],
+      "renk": "#7E22CE",
+      "renk2": "#DB2777",
+      "ikon": "uygulamalar/ikonlar/imposterspy.png"
+    },
+    {
+      "id": "belliolmaz",
+      "ad": "Belli Olmaz: Zekâ Oyunları",
+      "kisaAd": "Belli Olmaz",
+      "altBaslik": "Refleks, hafıza ve zekâ oyunları artık telefonunda",
+      "paket": "com.pingel.belliolmaz",
+      "durum": "kapali_test",
+      "webUrl": "https://belliolmaz.com",
+      "alanAdlari": ["belliolmaz.com", "www.belliolmaz.com", "belliolmaz.web.app"],
+      "renk": "#E0115F",
+      "renk2": "#7C3AED",
+      "ikon": "uygulamalar/ikonlar/belliolmaz.png"
+    },
+    {
+      "id": "bebistan",
+      "ad": "Bebistan: Bebek Gelişim & AI",
+      "kisaAd": "Bebistan",
+      "altBaslik": "Boy-kilo persentil, uyku-beslenme günlüğü ve aşı takibi",
+      "paket": "com.Hasakguldev.bebistan",
+      "durum": "kapali_test",
+      "webUrl": "https://bebistan.web.app",
+      "alanAdlari": ["bebistan.web.app", "bebistanapp.web.app", "bebistan.com", "www.bebistan.com"],
+      "renk": "#7C3AED",
+      "renk2": "#EC4899",
+      "ikon": "uygulamalar/ikonlar/bebistan.png"
+    },
+    {
+      "id": "dolandiricivar",
+      "ad": "Dolandırıcı Var mı? Kontrol",
+      "kisaAd": "Dolandırıcı Var mı?",
+      "altBaslik": "Şüpheli link, telefon ve IBAN'ı saniyeler içinde kontrol et",
+      "paket": "com.pingel.dolandiricivar",
+      "durum": "kapali_test",
+      "webUrl": "https://dolandiricivar.com",
+      "alanAdlari": ["dolandiricivar.com", "www.dolandiricivar.com"],
+      "renk": "#1D4ED8",
+      "renk2": "#0F766E",
+      "ikon": "uygulamalar/ikonlar/dolandiricivar.png"
+    },
+    {
+      "id": "enakillitercih",
+      "ad": "En Akıllı Tercih: YKS Tercih",
+      "kisaAd": "En Akıllı Tercih",
+      "altBaslik": "YKS tercih robotu, güncel taban puanları ve meslek testi",
+      "paket": "com.pingel.enakillitercih",
+      "durum": "kapali_test",
+      "webUrl": "https://enakillitercih.com.tr",
+      "alanAdlari": ["enakillitercih.com.tr", "www.enakillitercih.com.tr", "enakillitercih.web.app"],
+      "renk": "#4F46E5",
+      "renk2": "#0EA5E9",
+      "ikon": "uygulamalar/ikonlar/enakillitercih.png"
+    },
+    {
+      "id": "unitverse",
+      "ad": "UnitVerse Pro: Birim & Araçlar",
+      "kisaAd": "UnitVerse Pro",
+      "altBaslik": "Profesyonel birim dönüştürücü ve akıllı hesaplama araçları",
+      "paket": "com.hasakgul.unitverse",
+      "durum": "kapali_test",
+      "webUrl": "https://smartunitconvertorpro.web.app",
+      "alanAdlari": ["smartunitconvertorpro.web.app", "smartunitconvertorpro.firebaseapp.com"],
+      "renk": "#4338CA",
+      "renk2": "#06B6D4",
+      "ikon": "uygulamalar/ikonlar/unitverse.png"
+    },
+    {
+      "id": "belliolur",
+      "ad": "Belli Olur: Hesaplama Araçları",
+      "kisaAd": "Belli Olur",
+      "altBaslik": "270+ ücretsiz hesaplama aracı ve ofis aleti tek uygulamada",
+      "paket": "com.pingel.belliolur",
+      "durum": "taslak",
+      "webUrl": "https://belliolur.com",
+      "alanAdlari": ["belliolur.com", "www.belliolur.com", "sitematik.web.app"],
+      "renk": "#0097A7",
+      "renk2": "#2563EB",
+      "ikon": "uygulamalar/ikonlar/belliolur.png"
+    }
+  ]
+}
