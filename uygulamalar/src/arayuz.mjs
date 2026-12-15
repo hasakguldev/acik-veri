@@ -1,4 +1,4 @@
-// Saf DOM oluşturucu (XSS koruması için dış veride asla innerHTML kullanılmaz).
+// Modal ve çapraz tanıtım DOM oluşturucusu (XSS güvenli, saf createElement/textContent).
 import {
   guvenliHttpsUrl,
   guvenliRenk,
@@ -13,21 +13,8 @@ function el(tag, sinif, metin) {
   return n;
 }
 
-function playUcgenSvg() {
-  const ns = 'http://www.w3.org/2000/svg';
-  const svg = document.createElementNS(ns, 'svg');
-  svg.setAttribute('width', '13');
-  svg.setAttribute('height', '13');
-  svg.setAttribute('viewBox', '0 0 24 24');
-  svg.setAttribute('aria-hidden', 'true');
-  const p = document.createElementNS(ns, 'path');
-  p.setAttribute('fill', 'currentColor');
-  p.setAttribute('d', 'M3.6 2.3a1.5 1.5 0 0 0-.6 1.2v17a1.5 1.5 0 0 0 .6 1.2l9.7-9.7L3.6 2.3zm11.2 11.2-2.2 2.2 4.1 2.4 2.8-1.6a1.5 1.5 0 0 0 0-2.6l-4.7-2.7zM16.7 5.9l-4.1 2.4 2.2 2.2 4.7-2.7-2.8-1.9z');
-  svg.appendChild(p);
-  return svg;
-}
-
 function durumEtiketi(durum) {
+  if (durum === 'vitrin') return 'Pingel Mobil Vitrin • Android';
   if (durum === 'uretim') return "Google Play'de Yayında";
   if (durum === 'kapali_test') return 'Erken Erişim • Ücretsiz';
   return 'Çok Yakında Google Play’de';
@@ -37,73 +24,6 @@ function kisaDurumEtiketi(durum) {
   if (durum === 'uretim') return 'Yayında';
   if (durum === 'kapali_test') return 'Erken Erişim';
   return 'Yakında';
-}
-
-export function ustBantOlustur({ katalog, aktifUygulama, onAc, onKapat }) {
-  const bant = el('div', 'bant');
-  bant.setAttribute('role', 'region');
-  bant.setAttribute('aria-label', 'Mobil uygulama duyurusu');
-
-  const ic = el('div', 'bant-ic');
-  const tetik = el('button', 'bant-tetik');
-  tetik.type = 'button';
-  tetik.addEventListener('click', onAc);
-
-  const ikonUrl = ikonUrlOlustur(katalog, aktifUygulama.ikon);
-  if (ikonUrl) {
-    const img = el('img', 'bant-ikon');
-    img.src = ikonUrl;
-    img.alt = '';
-    img.width = 24;
-    img.height = 24;
-    img.loading = 'eager';
-    img.decoding = 'async';
-    tetik.appendChild(img);
-  }
-
-  const rozet = el('span', 'bant-rozet');
-  rozet.appendChild(el('span', 'bant-nokta'));
-  const rozetMetin =
-    aktifUygulama.durum === 'uretim'
-      ? "GOOGLE PLAY'DE"
-      : aktifUygulama.durum === 'kapali_test'
-        ? 'ERKEN ERİŞİM'
-        : 'MOBİL UYGULAMALAR';
-  rozet.appendChild(document.createTextNode(rozetMetin));
-  tetik.appendChild(rozet);
-
-  const metin = el('span', 'bant-metin');
-  const guclu = el('strong', '', aktifUygulama.kisaAd || aktifUygulama.ad);
-  if (aktifUygulama.durum === 'taslak') {
-    metin.appendChild(document.createTextNode('Android uygulamalarımız yayında! '));
-    metin.appendChild(guclu);
-    metin.appendChild(document.createTextNode(' çok yakında — diğerlerini hemen dene'));
-  } else if (aktifUygulama.durum === 'uretim') {
-    metin.appendChild(guclu);
-    metin.appendChild(document.createTextNode(' Android uygulaması Google Play’de!'));
-  } else {
-    metin.appendChild(guclu);
-    metin.appendChild(document.createTextNode(' Android uygulaması çıktı! Erken erişimle hemen indir'));
-  }
-  tetik.appendChild(metin);
-
-  const cta = el('span', 'bant-cta');
-  cta.appendChild(playUcgenSvg());
-  cta.appendChild(document.createTextNode(aktifUygulama.durum === 'taslak' ? 'Uygulamaları Gör →' : 'Hemen İndir →'));
-  tetik.appendChild(cta);
-
-  const kapat = el('button', 'bant-kapat', '×');
-  kapat.type = 'button';
-  kapat.setAttribute('aria-label', 'Uygulama duyurusunu kapat');
-  kapat.addEventListener('click', (e) => {
-    e.stopPropagation();
-    onKapat();
-  });
-
-  ic.appendChild(tetik);
-  bant.appendChild(ic);
-  bant.appendChild(kapat);
-  return { bant, tetik };
 }
 
 function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
@@ -124,6 +44,39 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
     btn.appendChild(y);
     btn.appendChild(el('span', 'adim-ok', '↗'));
     kutu.appendChild(btn);
+    return kutu;
+  }
+
+  if (secili.durum === 'vitrin') {
+    kutu.appendChild(
+      el(
+        'p',
+        'adim-aciklama',
+        'Pingel kapalı test uygulamalarının tamamına tek seferde erişmek için Google test grubumuza katıl, ardından aşağıdaki dilediğin uygulamayı Google Play’den hemen indir.'
+      )
+    );
+    if (grupUrl) {
+      const btn = el('a', katildi ? 'adim-btn tamam' : 'adim-btn birincil');
+      btn.href = grupUrl;
+      btn.target = '_blank';
+      btn.rel = 'noopener noreferrer';
+      btn.addEventListener('click', onGrubaTikla);
+      btn.appendChild(el('span', 'adim-no', katildi ? '✓' : '1'));
+      const y = el('div', 'adim-yazi');
+      y.appendChild(el('strong', '', katildi ? 'Pingel Test Grubuna Katıldın' : '1. Adım: Pingel Test Grubuna Katıl'));
+      y.appendChild(el('span', '', 'Tek tıkla katıl — tüm kapalı test uygulamalarımız anında açılır'));
+      btn.appendChild(y);
+      btn.appendChild(el('span', 'adim-ok', '↗'));
+      kutu.appendChild(btn);
+    }
+    if (!katildi) {
+      const satir = el('div', 'zaten-satir');
+      const zaten = el('button', 'zaten-btn', 'Gruba daha önce katıldım');
+      zaten.type = 'button';
+      zaten.addEventListener('click', onGrubaTikla);
+      satir.appendChild(zaten);
+      kutu.appendChild(satir);
+    }
     return kutu;
   }
 
@@ -152,7 +105,6 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
     return kutu;
   }
 
-  // Kapalı test (2 adımlı akış)
   kutu.appendChild(
     el(
       'p',
@@ -245,7 +197,9 @@ export function modalIcerikDoldur(modal, { katalog, secili, katildi, onKapat, on
   const digerleri = (katalog.uygulamalar || []).filter((u) => u.id !== secili.id);
   if (digerleri.length > 0) {
     const baslikSatir = el('div', 'diger-baslik-satir');
-    baslikSatir.appendChild(el('h3', 'diger-baslik', 'Diğer Uygulamalarımız'));
+    baslikSatir.appendChild(
+      el('h3', 'diger-baslik', secili.durum === 'vitrin' ? 'Tüm Android Uygulamalarımız' : 'Diğer Uygulamalarımız')
+    );
     baslikSatir.appendChild(el('span', 'diger-ipucu', 'Tek grup üyeliği hepsini açar'));
     govde.appendChild(baslikSatir);
 

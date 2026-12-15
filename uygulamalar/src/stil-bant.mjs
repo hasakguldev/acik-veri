@@ -23,6 +23,7 @@ export function bantStilOlustur(renk1, renk2) {
 }
 *, *::before, *::after { box-sizing: border-box; }
 
+.bant[hidden] { display: none; }
 .bant {
   position: relative;
   z-index: 2147483000;

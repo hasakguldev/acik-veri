@@ -22,6 +22,7 @@ const parcalar = [
   moduluTemizle(join(dizin, 'src', 'veri.mjs')),
   moduluTemizle(join(dizin, 'src', 'stil-bant.mjs')),
   moduluTemizle(join(dizin, 'src', 'stil-modal.mjs')),
+  moduluTemizle(join(dizin, 'src', 'bant.mjs')),
   moduluTemizle(join(dizin, 'src', 'arayuz.mjs')),
   moduluTemizle(join(dizin, 'src', 'index.mjs')),
   '  baslat(VARSAYILAN_KATALOG);',

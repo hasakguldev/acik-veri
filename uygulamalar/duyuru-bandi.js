@@ -194,6 +194,7 @@ function bantStilOlustur(renk1, renk2) {
 }
 *, *::before, *::after { box-sizing: border-box; }
 
+.bant[hidden] { display: none; }
 .bant {
   position: relative;
   z-index: 2147483000;
@@ -572,9 +573,9 @@ function modalStilOlustur() {
 `;
 }
 
-// Saf DOM oluşturucu (XSS koruması için dış veride asla innerHTML kullanılmaz).
+// Üst duyuru bandı DOM bileşeni (XSS güvenli, saf createElement/textContent).
 
-function el(tag, sinif, metin) {
+function bantEl(tag, sinif, metin) {
   const n = document.createElement(tag);
   if (sinif) n.className = sinif;
   if (metin !== undefined) n.textContent = metin;
@@ -595,31 +596,19 @@ function playUcgenSvg() {
   return svg;
 }
 
-function durumEtiketi(durum) {
-  if (durum === 'uretim') return "Google Play'de Yayında";
-  if (durum === 'kapali_test') return 'Erken Erişim • Ücretsiz';
-  return 'Çok Yakında Google Play’de';
-}
-
-function kisaDurumEtiketi(durum) {
-  if (durum === 'uretim') return 'Yayında';
-  if (durum === 'kapali_test') return 'Erken Erişim';
-  return 'Yakında';
-}
-
 function ustBantOlustur({ katalog, aktifUygulama, onAc, onKapat }) {
-  const bant = el('div', 'bant');
+  const bant = bantEl('div', 'bant');
   bant.setAttribute('role', 'region');
   bant.setAttribute('aria-label', 'Mobil uygulama duyurusu');
 
-  const ic = el('div', 'bant-ic');
-  const tetik = el('button', 'bant-tetik');
+  const ic = bantEl('div', 'bant-ic');
+  const tetik = bantEl('button', 'bant-tetik');
   tetik.type = 'button';
   tetik.addEventListener('click', onAc);
 
   const ikonUrl = ikonUrlOlustur(katalog, aktifUygulama.ikon);
   if (ikonUrl) {
-    const img = el('img', 'bant-ikon');
+    const img = bantEl('img', 'bant-ikon');
     img.src = ikonUrl;
     img.alt = '';
     img.width = 24;
@@ -629,20 +618,25 @@ function ustBantOlustur({ katalog, aktifUygulama, onAc, onKapat }) {
     tetik.appendChild(img);
   }
 
-  const rozet = el('span', 'bant-rozet');
-  rozet.appendChild(el('span', 'bant-nokta'));
+  const rozet = bantEl('span', 'bant-rozet');
+  rozet.appendChild(bantEl('span', 'bant-nokta'));
   const rozetMetin =
-    aktifUygulama.durum === 'uretim'
-      ? "GOOGLE PLAY'DE"
-      : aktifUygulama.durum === 'kapali_test'
-        ? 'ERKEN ERİŞİM'
-        : 'MOBİL UYGULAMALAR';
+    aktifUygulama.durum === 'vitrin'
+      ? 'ANDROID UYGULAMALARI'
+      : aktifUygulama.durum === 'uretim'
+        ? "GOOGLE PLAY'DE"
+        : aktifUygulama.durum === 'kapali_test'
+          ? 'ERKEN ERİŞİM'
+          : 'MOBİL UYGULAMALAR';
   rozet.appendChild(document.createTextNode(rozetMetin));
   tetik.appendChild(rozet);
 
-  const metin = el('span', 'bant-metin');
-  const guclu = el('strong', '', aktifUygulama.kisaAd || aktifUygulama.ad);
-  if (aktifUygulama.durum === 'taslak') {
+  const metin = bantEl('span', 'bant-metin');
+  const guclu = bantEl('strong', '', aktifUygulama.kisaAd || aktifUygulama.ad);
+  if (aktifUygulama.durum === 'vitrin') {
+    metin.appendChild(guclu);
+    metin.appendChild(document.createTextNode(' Android uygulamaları yayında! Erken erişimle hemen dene'));
+  } else if (aktifUygulama.durum === 'taslak') {
     metin.appendChild(document.createTextNode('Android uygulamalarımız yayında! '));
     metin.appendChild(guclu);
     metin.appendChild(document.createTextNode(' çok yakında — diğerlerini hemen dene'));
@@ -655,12 +649,16 @@ function ustBantOlustur({ katalog, aktifUygulama, onAc, onKapat }) {
   }
   tetik.appendChild(metin);
 
-  const cta = el('span', 'bant-cta');
+  const cta = bantEl('span', 'bant-cta');
   cta.appendChild(playUcgenSvg());
-  cta.appendChild(document.createTextNode(aktifUygulama.durum === 'taslak' ? 'Uygulamaları Gör →' : 'Hemen İndir →'));
+  cta.appendChild(
+    document.createTextNode(
+      aktifUygulama.durum === 'taslak' || aktifUygulama.durum === 'vitrin' ? 'Uygulamaları Gör →' : 'Hemen İndir →'
+    )
+  );
   tetik.appendChild(cta);
 
-  const kapat = el('button', 'bant-kapat', '×');
+  const kapat = bantEl('button', 'bant-kapat', '×');
   kapat.type = 'button';
   kapat.setAttribute('aria-label', 'Uygulama duyurusunu kapat');
   kapat.addEventListener('click', (e) => {
@@ -672,6 +670,28 @@ function ustBantOlustur({ katalog, aktifUygulama, onAc, onKapat }) {
   bant.appendChild(ic);
   bant.appendChild(kapat);
   return { bant, tetik };
+}
+
+// Modal ve çapraz tanıtım DOM oluşturucusu (XSS güvenli, saf createElement/textContent).
+
+function el(tag, sinif, metin) {
+  const n = document.createElement(tag);
+  if (sinif) n.className = sinif;
+  if (metin !== undefined) n.textContent = metin;
+  return n;
+}
+
+function durumEtiketi(durum) {
+  if (durum === 'vitrin') return 'Pingel Mobil Vitrin • Android';
+  if (durum === 'uretim') return "Google Play'de Yayında";
+  if (durum === 'kapali_test') return 'Erken Erişim • Ücretsiz';
+  return 'Çok Yakında Google Play’de';
+}
+
+function kisaDurumEtiketi(durum) {
+  if (durum === 'uretim') return 'Yayında';
+  if (durum === 'kapali_test') return 'Erken Erişim';
+  return 'Yakında';
 }
 
 function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
@@ -692,6 +712,39 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
     btn.appendChild(y);
     btn.appendChild(el('span', 'adim-ok', '↗'));
     kutu.appendChild(btn);
+    return kutu;
+  }
+
+  if (secili.durum === 'vitrin') {
+    kutu.appendChild(
+      el(
+        'p',
+        'adim-aciklama',
+        'Pingel kapalı test uygulamalarının tamamına tek seferde erişmek için Google test grubumuza katıl, ardından aşağıdaki dilediğin uygulamayı Google Play’den hemen indir.'
+      )
+    );
+    if (grupUrl) {
+      const btn = el('a', katildi ? 'adim-btn tamam' : 'adim-btn birincil');
+      btn.href = grupUrl;
+      btn.target = '_blank';
+      btn.rel = 'noopener noreferrer';
+      btn.addEventListener('click', onGrubaTikla);
+      btn.appendChild(el('span', 'adim-no', katildi ? '✓' : '1'));
+      const y = el('div', 'adim-yazi');
+      y.appendChild(el('strong', '', katildi ? 'Pingel Test Grubuna Katıldın' : '1. Adım: Pingel Test Grubuna Katıl'));
+      y.appendChild(el('span', '', 'Tek tıkla katıl — tüm kapalı test uygulamalarımız anında açılır'));
+      btn.appendChild(y);
+      btn.appendChild(el('span', 'adim-ok', '↗'));
+      kutu.appendChild(btn);
+    }
+    if (!katildi) {
+      const satir = el('div', 'zaten-satir');
+      const zaten = el('button', 'zaten-btn', 'Gruba daha önce katıldım');
+      zaten.type = 'button';
+      zaten.addEventListener('click', onGrubaTikla);
+      satir.appendChild(zaten);
+      kutu.appendChild(satir);
+    }
     return kutu;
   }
 
@@ -720,7 +773,6 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
     return kutu;
   }
 
-  // Kapalı test (2 adımlı akış)
   kutu.appendChild(
     el(
       'p',
@@ -813,7 +865,9 @@ function modalIcerikDoldur(modal, { katalog, secili, katildi, onKapat, onGrubaTi
   const digerleri = (katalog.uygulamalar || []).filter((u) => u.id !== secili.id);
   if (digerleri.length > 0) {
     const baslikSatir = el('div', 'diger-baslik-satir');
-    baslikSatir.appendChild(el('h3', 'diger-baslik', 'Diğer Uygulamalarımız'));
+    baslikSatir.appendChild(
+      el('h3', 'diger-baslik', secili.durum === 'vitrin' ? 'Tüm Android Uygulamalarımız' : 'Diğer Uygulamalarımız')
+    );
     baslikSatir.appendChild(el('span', 'diger-ipucu', 'Tek grup üyeliği hepsini açar'));
     govde.appendChild(baslikSatir);
 
@@ -860,10 +914,6 @@ function modalIcerikDoldur(modal, { katalog, secili, katildi, onKapat, onGrubaTi
 }
 
 // Pingel ortak uygulama duyuru bandı giriş noktası.
-
-
-
-
 function baslat(varsayilanKatalog) {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
   if (window.__pingelUygulamaBandi) return;
@@ -875,10 +925,23 @@ function baslat(varsayilanKatalog) {
   const kur = async () => {
     const katalog = await guncelKatalogYukle(varsayilanKatalog);
     const siteId = siteKimliginiBul(betik, document, window.location, katalog) || katalog.uygulamalar[0]?.id;
-    if (!siteId || duyuruKapaliMi(siteId)) return;
+    if (!siteId) return;
+    const bantKapali = duyuruKapaliMi(siteId);
 
+    const pingelVitrin = {
+      id: 'pingel',
+      ad: 'Pingel Android Uygulamaları',
+      kisaAd: 'Pingel',
+      altBaslik: 'Google Play’de yayında ve erken erişimde olan tüm mobil uygulamalarımız',
+      durum: 'vitrin',
+      renk: '#8A2236',
+      renk2: '#2563EB',
+      ikon: 'uygulamalar/ikonlar/pingel.png',
+    };
     const aktifUygulama =
-      katalog.uygulamalar.find((u) => u.id === siteId) || katalog.uygulamalar[0];
+      siteId === 'pingel'
+        ? pingelVitrin
+        : katalog.uygulamalar.find((u) => u.id === siteId) || katalog.uygulamalar[0];
     if (!aktifUygulama) return;
 
     const host = document.createElement('div');
@@ -925,8 +988,9 @@ function baslat(varsayilanKatalog) {
       });
     };
 
-    const modalAc = () => {
-      secili = aktifUygulama;
+    const modalAc = (hedefId) => {
+      const bulunan = hedefId ? katalog.uygulamalar.find((u) => u.id === hedefId) : null;
+      secili = bulunan || aktifUygulama;
       katildi = grubaKatildiMi();
       modalCiz();
       kaplama.hidden = false;
@@ -934,6 +998,18 @@ function baslat(varsayilanKatalog) {
       const kapatBtn = modal.querySelector('.modal-kapat');
       if (kapatBtn) kapatBtn.focus();
     };
+
+    window.pingelUygulamaAc = (hedefId) => modalAc(hedefId);
+    document.addEventListener('click', (e) => {
+      const bag = e.target?.closest?.('[data-pingel-ac]');
+      if (!bag) return;
+      const id = bag.getAttribute('data-pingel-ac');
+      if (!id) return;
+      e.preventDefault();
+      const acikDiyalog = document.querySelector('dialog[open]');
+      if (acikDiyalog && typeof acikDiyalog.close === 'function') acikDiyalog.close();
+      modalAc(id);
+    });
 
     const modalKapat = () => {
       kaplama.hidden = true;
@@ -949,16 +1025,23 @@ function baslat(varsayilanKatalog) {
       if (e.key === 'Escape' && !kaplama.hidden) modalKapat();
     });
 
+    const yukseklikGuncelle = () => {
+      const h = bant.isConnected && !bant.hidden ? Math.ceil(bant.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty('--pingel-bant-yukseklik', `${h}px`);
+    };
+
     const { bant, tetik } = ustBantOlustur({
       katalog,
       aktifUygulama,
-      onAc: modalAc,
+      onAc: () => modalAc(),
       onKapat: () => {
         duyuruKapatildiKaydet(siteId);
-        host.remove();
+        bant.hidden = true;
+        yukseklikGuncelle();
       },
     });
     sonTetik = tetik;
+    if (bantKapali) bant.hidden = true;
 
     shadow.appendChild(bant);
     shadow.appendChild(kaplama);
@@ -966,6 +1049,8 @@ function baslat(varsayilanKatalog) {
     const ekle = () => {
       if (document.body) {
         document.body.prepend(host);
+        yukseklikGuncelle();
+        window.addEventListener('resize', yukseklikGuncelle);
       }
     };
 

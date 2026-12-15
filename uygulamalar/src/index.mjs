@@ -11,7 +11,8 @@ import {
 } from './veri.mjs';
 import { bantStilOlustur } from './stil-bant.mjs';
 import { modalStilOlustur } from './stil-modal.mjs';
-import { modalIcerikDoldur, ustBantOlustur } from './arayuz.mjs';
+import { ustBantOlustur } from './bant.mjs';
+import { modalIcerikDoldur } from './arayuz.mjs';
 
 export function baslat(varsayilanKatalog) {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
@@ -24,10 +25,23 @@ export function baslat(varsayilanKatalog) {
   const kur = async () => {
     const katalog = await guncelKatalogYukle(varsayilanKatalog);
     const siteId = siteKimliginiBul(betik, document, window.location, katalog) || katalog.uygulamalar[0]?.id;
-    if (!siteId || duyuruKapaliMi(siteId)) return;
+    if (!siteId) return;
+    const bantKapali = duyuruKapaliMi(siteId);
 
+    const pingelVitrin = {
+      id: 'pingel',
+      ad: 'Pingel Android Uygulamaları',
+      kisaAd: 'Pingel',
+      altBaslik: 'Google Play’de yayında ve erken erişimde olan tüm mobil uygulamalarımız',
+      durum: 'vitrin',
+      renk: '#8A2236',
+      renk2: '#2563EB',
+      ikon: 'uygulamalar/ikonlar/pingel.png',
+    };
     const aktifUygulama =
-      katalog.uygulamalar.find((u) => u.id === siteId) || katalog.uygulamalar[0];
+      siteId === 'pingel'
+        ? pingelVitrin
+        : katalog.uygulamalar.find((u) => u.id === siteId) || katalog.uygulamalar[0];
     if (!aktifUygulama) return;
 
     const host = document.createElement('div');
@@ -74,8 +88,9 @@ export function baslat(varsayilanKatalog) {
       });
     };
 
-    const modalAc = () => {
-      secili = aktifUygulama;
+    const modalAc = (hedefId) => {
+      const bulunan = hedefId ? katalog.uygulamalar.find((u) => u.id === hedefId) : null;
+      secili = bulunan || aktifUygulama;
       katildi = grubaKatildiMi();
       modalCiz();
       kaplama.hidden = false;
@@ -83,6 +98,18 @@ export function baslat(varsayilanKatalog) {
       const kapatBtn = modal.querySelector('.modal-kapat');
       if (kapatBtn) kapatBtn.focus();
     };
+
+    window.pingelUygulamaAc = (hedefId) => modalAc(hedefId);
+    document.addEventListener('click', (e) => {
+      const bag = e.target?.closest?.('[data-pingel-ac]');
+      if (!bag) return;
+      const id = bag.getAttribute('data-pingel-ac');
+      if (!id) return;
+      e.preventDefault();
+      const acikDiyalog = document.querySelector('dialog[open]');
+      if (acikDiyalog && typeof acikDiyalog.close === 'function') acikDiyalog.close();
+      modalAc(id);
+    });
 
     const modalKapat = () => {
       kaplama.hidden = true;
@@ -98,16 +125,23 @@ export function baslat(varsayilanKatalog) {
       if (e.key === 'Escape' && !kaplama.hidden) modalKapat();
     });
 
+    const yukseklikGuncelle = () => {
+      const h = bant.isConnected && !bant.hidden ? Math.ceil(bant.getBoundingClientRect().height) : 0;
+      document.documentElement.style.setProperty('--pingel-bant-yukseklik', `${h}px`);
+    };
+
     const { bant, tetik } = ustBantOlustur({
       katalog,
       aktifUygulama,
-      onAc: modalAc,
+      onAc: () => modalAc(),
       onKapat: () => {
         duyuruKapatildiKaydet(siteId);
-        host.remove();
+        bant.hidden = true;
+        yukseklikGuncelle();
       },
     });
     sonTetik = tetik;
+    if (bantKapali) bant.hidden = true;
 
     shadow.appendChild(bant);
     shadow.appendChild(kaplama);
@@ -115,6 +149,8 @@ export function baslat(varsayilanKatalog) {
     const ekle = () => {
       if (document.body) {
         document.body.prepend(host);
+        yukseklikGuncelle();
+        window.addEventListener('resize', yukseklikGuncelle);
       }
     };
 
