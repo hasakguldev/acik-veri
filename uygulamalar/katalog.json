@@ -1,6 +1,6 @@
 {
   "surum": "1.0.0",
-  "guncelleme": "2026-12-15",
+  "guncelleme": "2026-12-16",
   "cdnKok": "https://cdn.jsdelivr.net/gh/hasakguldev/acik-veri@main",
   "yedekKok": "https://raw.githubusercontent.com/hasakguldev/acik-veri/main",
   "grup": {
@@ -93,7 +93,7 @@
       "kisaAd": "Belli Olur",
       "altBaslik": "270+ ücretsiz hesaplama aracı ve ofis aleti tek uygulamada",
       "paket": "com.pingel.belliolur",
-      "durum": "taslak",
+      "durum": "kapali_test",
       "webUrl": "https://belliolur.com",
       "alanAdlari": ["belliolur.com", "www.belliolur.com", "sitematik.web.app"],
       "renk": "#0097A7",

@@ -39,10 +39,12 @@ test('katalog.json geçerli şemaya ve 7 uygulamaya sahip', () => {
 test('Play Store indirme linkleri duruma göre doğru üretilir', () => {
   const uretim = katalog.uygulamalar.find((u) => u.id === 'imposterspy');
   const testApp = katalog.uygulamalar.find((u) => u.id === 'belliolmaz');
-  const taslak = katalog.uygulamalar.find((u) => u.id === 'belliolur');
+  const belliolur = katalog.uygulamalar.find((u) => u.id === 'belliolur');
+  const taslak = { paket: 'com.pingel.taslak', durum: 'taslak' };
 
   assert.equal(playIndirmeUrl(uretim), 'https://play.google.com/store/apps/details?id=com.hasakgul.imposterspy');
   assert.equal(playIndirmeUrl(testApp), 'https://play.google.com/apps/testing/com.pingel.belliolmaz');
+  assert.equal(playIndirmeUrl(belliolur), 'https://play.google.com/apps/testing/com.pingel.belliolur');
   assert.equal(playIndirmeUrl(taslak), null);
 });
 
