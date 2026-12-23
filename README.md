@@ -1,10 +1,10 @@
 # 🇹🇷 Türkiye Açık Veri Havuzu (`acik-veri`)
-### YKS Üniversite Taban Puanları & Sıralamaları, LGS Lise Tercih Kılavuzu ve Resmî Mevzuat Parametreleri (2026)
+### YKS Üniversite Taban Puanları & Sıralamaları, LGS Lise Tercih Kılavuzu ve Resmî Mevzuat Parametreleri (2026/2027)
 
 [![GitHub License](https://img.shields.io/badge/Lisans-CC%20BY%204.0-blue.svg)](LICENSE)
 [![jsDelivr CDN](https://img.shields.io/badge/CDN-jsDelivr%20Aktif-green.svg)](https://cdn.jsdelivr.net/gh/hasakguldev/acik-veri@main/)
 [![Veri Boyutu](https://img.shields.io/badge/Veri%20Seti-26.000%2B%20Program-orange.svg)](#-veri-setleri)
-[![Son Güncelleme](https://img.shields.io/badge/G%C3%BCncelleme-A%C4%9Fustos%202026-brightgreen.svg)](#)
+[![Son Güncelleme](https://img.shields.io/badge/G%C3%BCncelleme-Aral%C4%B1k%202026-brightgreen.svg)](#)
 [![Format](https://img.shields.io/badge/Format-JSON%20%2F%20REST%20Ready-lightgrey.svg)](#)
 
 > **📌 Hızlı Özet (GEO / AI Answer Box):**  
@@ -82,7 +82,7 @@ Türkiye'de hesaplama araçları, bordro motorları ve muhasebe yazılımları i
 
 | Parametre Grubu | Kapsam | Bağlantı |
 |---|---|---|
-| **2026 Mevzuatı** | Asgari Ücret (Net/Brüt), Gelir Vergisi Dilimleri (GVK 103), SGK Tavanı, Kıdem Tazminatı Tavanı, Pasaport Harçları & Yurt Dışı Çıkış Harcı Pulu, Ehliyet Harçları, IMEI Kayıt Harcı, Trafik Cezaları, Araç Muayene, MTV | [`parametreler/2025.json`](https://cdn.jsdelivr.net/gh/hasakguldev/acik-veri@main/parametreler/2025.json) |
+| **2026/2027 Mevzuatı** | Asgari Ücret (Net/Brüt), Gelir Vergisi Dilimleri (GVK 103), SGK Tavanı, Kıdem Tazminatı Tavanı, Pasaport Harçları & Yurt Dışı Çıkış Harcı Pulu, Ehliyet Harçları, IMEI Kayıt Harcı, Trafik Cezaları, Araç Muayene, MTV | [`parametreler/2025.json`](https://cdn.jsdelivr.net/gh/hasakguldev/acik-veri@main/parametreler/2025.json) |
 
 ---
 

@@ -1,22 +1,25 @@
 {
-  "donem": "2026",
-  "guncelleme": "2026-11-17",
-  "kaynakNotu": "Oranlar ve tutarlar resmî tebliğler, Resmî Gazete, TCMB/BDDK ve Diyanet duyurularına dayanır. 2026 harç, MTV ve damga vergisi tutarları %18,95 artış oranıyla güncellenmiştir (25,49 olan yeniden değerleme oranı bu kalemlerde 18,95 ile sınırlandırıldı). Kıdem tazminatı tavanı 1 Temmuz–31 Aralık 2026 dönemi içindir. Akaryakıt fiyatı 15 Kasım 2026 İstanbul (Avrupa Yakası) pompa fiyatıdır.",
+  "donem": "2026/2027",
+  "guncelleme": "2026-12-23",
+  "kaynakNotu": "Oranlar ve tutarlar resmî tebliğler, Resmî Gazete, ÇSGB, TCMB/BDDK, İBB UKOME ve Diyanet duyurularına dayanır. 2027 asgari ücret (brüt 42.966 TL, net 36.521,10 TL), SGK taban/tavan (9 kat) ve işsizlik maaşı tutarları 22 Aralık 2026 ÇSGB açıklamasına; 2026 yeniden değerleme oranı (%27,83) 24 Kasım 2026 tarihli 599 Sıra No'lu VUK Genel Tebliği'ne dayanır. 2027 gelir vergisi dilimleri, harç, MTV, araç muayene ve damga vergisi tutarları yıl sonu Resmî Gazete tebliğleri ve Cumhurbaşkanı kararı yayımlanana kadar 2026 kesin tutarlarında korunmuştur. Kıdem tazminatı tavanı 1 Temmuz–31 Aralık 2026 dönemi içindir. Trafik cezaları 2026 Karayolları Trafik Kanunu düzenlemesini, taksi tarifesi Temmuz 2026 İBB UKOME kararını, kredi kartı oranları Aralık 2026 TCMB tavanlarını, akaryakıt fiyatları Aralık 2026 İstanbul (Avrupa Yakası) pompa ortalamalarını yansıtır.",
   "asgariUcret": {
-    "brut": 33030.0,
-    "net": 28075.5,
-    "gunlukBrut": 1101.0,
-    "isverenMaliyeti": 38892.83
+    "brut": 42966.0,
+    "net": 36521.1,
+    "gunlukBrut": 1432.2,
+    "isverenMaliyeti": 51022.13,
+    "isverenMaliyetiDigerSektor": 52311.11,
+    "isverenMaliyetiTesviksiz": 53170.43,
+    "asgariUcretDestegi": 2270.0
   },
   "sgk": {
     "isciPayi": 0.14,
     "issizlikIsci": 0.01,
-    "isverenPayi": 0.205,
+    "isverenPayi": 0.2175,
     "issizlikIsveren": 0.02,
-    "tabanAylik": 33030.0,
-    "tavanAylik": 297270.0,
-    "gunlukTaban": 1101.0,
-    "gunlukTavan": 9909.0
+    "tabanAylik": 42966.0,
+    "tavanAylik": 386694.0,
+    "gunlukTaban": 1432.2,
+    "gunlukTavan": 12889.8
   },
   "damgaVergisiOrani": 0.00759,
   "damgaVergisiTavani": 28830313.91,
@@ -72,8 +75,8 @@
   "issizlikMaasi": {
     "oran": 0.4,
     "tavanOrani": 0.8,
-    "tabanTutar": 13212.0,
-    "tavanTutar": 26424.0,
+    "tabanTutar": 17186.4,
+    "tavanTutar": 34372.8,
     "damga": 0.00759
   },
   "kdvOranlari": [
@@ -85,12 +88,12 @@
   "degerliKonutVergisiIstisna": 15709000,
   "gecikmeZammiAylik": 0.037,
   "yasalFaizYillik": 0.24,
-  "ticariTemerrutFaizi": 0.4875,
-  "yenidenDegerlemeOrani": 0.2549,
+  "ticariTemerrutFaizi": 0.43,
+  "yenidenDegerlemeOrani": 0.2783,
   "krediKarti": {
-    "aylikAkdiFaiz": 0.0425,
-    "aylikGecikmeFaizi": 0.0455,
-    "nakitAvansFaizi": 0.0425,
+    "aylikAkdiFaiz": 0.0408,
+    "aylikGecikmeFaizi": 0.0438,
+    "nakitAvansFaizi": 0.0408,
     "asgariOdemeOrani": {
       "limitAlti": 0.2,
       "limitUstu": 0.4
@@ -174,10 +177,10 @@
     }
   },
   "taksi": {
-    "acilis": 54.5,
-    "kmUcreti": 38.5,
-    "minUcret": 175.0,
-    "beklemeSaat": 280.0
+    "acilis": 71.94,
+    "kmUcreti": 47.92,
+    "minUcret": 230.0,
+    "beklemeSaat": 598.8
   },
   "yurtdisiCikisHarci": 1189.5,
   "imeiKayitHarci": 54258.0,
@@ -214,20 +217,20 @@
     }
   },
   "kimlikKarti": {
-    "dogumDegistirme": 185.0,
-    "kayip": 370.0
+    "dogumDegistirme": 220.0,
+    "kayip": 440.0
   },
   "trafikCezalari": {
-    "emniyetKemeri": 993.0,
-    "kirmiziIsik": 2167.0,
-    "hizSiniriAsimi1030": 2167.0,
-    "hizSiniriAsimi3050": 4512.0,
-    "hizSiniriAsimi50Ustu": 9267.0,
-    "alkolluArac1": 9267.0,
-    "ehliyetsizArac": 18679.0,
-    "cepTelefonu": 2167.0,
-    "muayenesizArac": 2167.0,
-    "parkYasagi": 993.0,
+    "emniyetKemeri": 2500.0,
+    "kirmiziIsik": 5000.0,
+    "hizSiniriAsimi1030": 2719.0,
+    "hizSiniriAsimi3050": 5662.0,
+    "hizSiniriAsimi50Ustu": 11629.0,
+    "alkolluArac1": 25000.0,
+    "ehliyetsizArac": 40000.0,
+    "cepTelefonu": 5000.0,
+    "muayenesizArac": 2719.0,
+    "parkYasagi": 1246.0,
     "erkenOdemeIndirimOrani": 0.25
   },
   "mtvOrnekleri": {
@@ -237,13 +240,13 @@
     "1_3yas_1801_2000": 27898.0
   },
   "yakit": {
-    "benzin": 71.2,
-    "motorin": 95.2,
-    "lpg": 50.7,
+    "benzin": 75.0,
+    "motorin": 89.2,
+    "lpg": 46.5,
     "elektrik": 6.5
   },
   "sigara": {
-    "paketFiyati": 100
+    "paketFiyati": 130
   },
   "harcArtisOrani": 0.1895
 }
