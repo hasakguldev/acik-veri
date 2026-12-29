@@ -164,6 +164,19 @@
       "renk": "#004860",
       "renk2": "#0F766E",
       "ikon": "uygulamalar/ikonlar/sivis.png"
+    },
+    {
+      "id": "masippos",
+      "ad": "Masip POS: Restoran Adisyon",
+      "kisaAd": "Masip POS",
+      "altBaslik": "Restoran ve kafeler için adisyon, masa ve mutfak ekranı",
+      "paket": "com.pingel.masip",
+      "durum": "kapali_test",
+      "webUrl": "https://masippos.com",
+      "alanAdlari": ["masippos.com", "www.masippos.com"],
+      "renk": "#C2410C",
+      "renk2": "#312E81",
+      "ikon": "uygulamalar/ikonlar/masippos.png"
     }
   ]
 }
