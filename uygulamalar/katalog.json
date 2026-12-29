@@ -1,6 +1,6 @@
 {
   "surum": "1.0.0",
-  "guncelleme": "2026-12-16",
+  "guncelleme": "2026-12-29",
   "cdnKok": "https://cdn.jsdelivr.net/gh/hasakguldev/acik-veri@main",
   "yedekKok": "https://raw.githubusercontent.com/hasakguldev/acik-veri/main",
   "grup": {
@@ -99,6 +99,71 @@
       "renk": "#0097A7",
       "renk2": "#2563EB",
       "ikon": "uygulamalar/ikonlar/belliolur.png"
+    },
+    {
+      "id": "niyaz",
+      "ad": "Niyaz: Dua İste, Hatim Yap",
+      "kisaAd": "Niyaz",
+      "altBaslik": "Dua iste, birlikte hatim yap; dualar ve tesbih de içinde",
+      "paket": "com.pingel.niyaz",
+      "durum": "kapali_test",
+      "webUrl": "https://niyaz.org",
+      "alanAdlari": ["niyaz.org", "www.niyaz.org"],
+      "renk": "#1D3FA3",
+      "renk2": "#0F766E",
+      "ikon": "uygulamalar/ikonlar/niyaz.png"
+    },
+    {
+      "id": "testmakerpro",
+      "ad": "TestMakerPro: Optik Okuyucu",
+      "kisaAd": "TestMakerPro",
+      "altBaslik": "Test hazırla, optik formu telefonunun kamerasıyla oku",
+      "paket": "com.pingel.testmakerpro",
+      "durum": "kapali_test",
+      "webUrl": "https://testmakerpro.com",
+      "alanAdlari": ["testmakerpro.com", "www.testmakerpro.com"],
+      "renk": "#1C2E54",
+      "renk2": "#B45309",
+      "ikon": "uygulamalar/ikonlar/testmakerpro.png"
+    },
+    {
+      "id": "essah",
+      "ad": "Essah: Bilgi Yarışması",
+      "kisaAd": "Essah",
+      "altBaslik": "Telefonundan PIN ile katıldığın canlı bilgi yarışması",
+      "paket": "com.pingel.essah",
+      "durum": "kapali_test",
+      "webUrl": "https://essah.app",
+      "alanAdlari": ["essah.app"],
+      "renk": "#12307B",
+      "renk2": "#6D28D9",
+      "ikon": "uygulamalar/ikonlar/essah.png"
+    },
+    {
+      "id": "okulza",
+      "ad": "Okulza: Öğretmen ve Veli",
+      "kisaAd": "Okulza",
+      "altBaslik": "Yoklama, duyuru, sınav ve veli iletişimi; okulun cebinde",
+      "paket": "com.pingel.okulza",
+      "durum": "kapali_test",
+      "webUrl": "https://okulza.com",
+      "alanAdlari": ["okulza.com", "www.okulza.com"],
+      "renk": "#4830A8",
+      "renk2": "#7C3AED",
+      "ikon": "uygulamalar/ikonlar/okulza.png"
+    },
+    {
+      "id": "sivis",
+      "ad": "Sivis: Tek Sahne, Tek Ses",
+      "kisaAd": "Sivis",
+      "altBaslik": "Bütün dünyanın aynı anda tek bir sözü gördüğü sahne",
+      "paket": "com.pingel.sivis",
+      "durum": "kapali_test",
+      "webUrl": "https://sivis.app",
+      "alanAdlari": ["sivis.app", "www.sivis.app"],
+      "renk": "#004860",
+      "renk2": "#0F766E",
+      "ikon": "uygulamalar/ikonlar/sivis.png"
     }
   ]
 }

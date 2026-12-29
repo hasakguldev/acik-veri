@@ -22,10 +22,10 @@ import {
 const dizin = dirname(fileURLToPath(import.meta.url));
 const katalog = JSON.parse(readFileSync(join(dizin, 'katalog.json'), 'utf8'));
 
-test('katalog.json geçerli şemaya ve 7 uygulamaya sahip', () => {
+test('katalog.json geçerli şemaya ve 12 uygulamaya sahip', () => {
   assert.equal(katalogGecerliMi(katalog), true);
   assert.equal(katalog.grup.url, 'https://groups.google.com/g/pingel-test');
-  assert.equal(katalog.uygulamalar.length, 7);
+  assert.equal(katalog.uygulamalar.length, 12);
 
   for (const u of katalog.uygulamalar) {
     assert.ok(u.id && u.ad && u.altBaslik, `Eksik alan: ${u.id}`);
