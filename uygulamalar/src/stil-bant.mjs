@@ -22,6 +22,8 @@ export function bantStilOlustur(renk1, renk2) {
   --warn-bg: #fef3c7;
 }
 *, *::before, *::after { box-sizing: border-box; }
+/* Harf aralığı bitişik yazılan Arapça ve Hintçede harfleri koparır. */
+:is([lang="ar"], [lang="hi"]) :is(.bant-rozet, .ana-etiket) { letter-spacing: 0; }
 
 .bant[hidden] { display: none; }
 .bant {
@@ -49,7 +51,8 @@ export function bantStilOlustur(renk1, renk2) {
   z-index: 1;
   max-width: 1200px;
   margin: 0 auto;
-  padding: 9px 44px 9px 14px;
+  padding-block: 9px;
+  padding-inline: 14px 44px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -131,7 +134,7 @@ export function bantStilOlustur(renk1, renk2) {
 }
 .bant-kapat {
   position: absolute;
-  right: 8px;
+  inset-inline-end: 8px;
   top: 50%;
   transform: translateY(-50%);
   z-index: 2;

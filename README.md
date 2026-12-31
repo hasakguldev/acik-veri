@@ -185,6 +185,8 @@ Tüm Pingel web sitelerinde kullanılan **7 uygulamanın** kataloğu, kapalı te
 | **Katalog** | 7 uygulama metadata, durum ve ikon yolları | [`uygulamalar/katalog.json`](https://cdn.jsdelivr.net/gh/hasakguldev/acik-veri@main/uygulamalar/katalog.json) |
 | **Duyuru Bandı** | Sıfır bağımlılıklı ortak duyuru bandı ve modal betiği | [`uygulamalar/duyuru-bandi.js`](https://cdn.jsdelivr.net/gh/hasakguldev/acik-veri@main/uygulamalar/duyuru-bandi.js) |
 
+Bant sayfanın dilinde görünür: önce `<html lang>`, yoksa tarayıcı dili, çevirisi olmayan dilde İngilizce (ar, de, en, es, fr, hi, ja, ko, pt, ru, tr, zh). `lang` sayfa açıkken değişirse bant da değişir. Metinler `uygulamalar/src/ceviri.mjs` içindedir; kataloğa uygulama eklenince alt başlığının çevirileri de oraya eklenir. Sonra `node uygulamalar/derle.mjs` ve `node --test uygulamalar/duyuru-bandi.test.mjs` çalıştırılır.
+
 ---
 
 ## Hızlı Entegrasyon ve Kod Örnekleri

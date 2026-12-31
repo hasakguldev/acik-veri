@@ -5,6 +5,7 @@ import {
   ikonUrlOlustur,
   playIndirmeUrl,
 } from './veri.mjs';
+import { adYerlestir, altBaslikSec, metinSec, uygulamaAdiSec } from './ceviri.mjs';
 
 function el(tag, sinif, metin) {
   const n = document.createElement(tag);
@@ -13,34 +14,36 @@ function el(tag, sinif, metin) {
   return n;
 }
 
-function durumEtiketi(durum) {
-  if (durum === 'vitrin') return 'Pingel Mobil Vitrin • Android';
-  if (durum === 'uretim') return "Google Play'de Yayında";
-  if (durum === 'kapali_test') return 'Erken Erişim • Ücretsiz';
-  return 'Çok Yakında Google Play’de';
+function durumEtiketi(durum, m) {
+  if (durum === 'vitrin') return m.etiketVitrin;
+  if (durum === 'uretim') return m.etiketUretim;
+  if (durum === 'kapali_test') return m.etiketTest;
+  return m.etiketTaslak;
 }
 
-function kisaDurumEtiketi(durum) {
-  if (durum === 'uretim') return 'Yayında';
-  if (durum === 'kapali_test') return 'Erken Erişim';
-  return 'Yakında';
+function kisaDurumEtiketi(durum, m) {
+  if (durum === 'uretim') return m.kisaUretim;
+  if (durum === 'kapali_test') return m.kisaTest;
+  return m.kisaTaslak;
 }
 
-function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
+function aksiyonKutusuOlustur({ katalog, secili, katildi, dil, onGrubaTikla }) {
+  const m = metinSec(dil);
+  const kisaAd = secili.kisaAd || secili.ad;
   const kutu = el('div', 'adim-kutu');
   const grupUrl = guvenliHttpsUrl(katalog?.grup?.url);
   const playUrl = playIndirmeUrl(secili);
 
   if (secili.durum === 'uretim' && playUrl) {
-    kutu.appendChild(el('p', 'adim-aciklama', 'Uygulama Google Play Store’da herkese açık yayında. Tek tıkla hemen indirebilirsin.'));
+    kutu.appendChild(el('p', 'adim-aciklama', m.uretimAciklama));
     const btn = el('a', 'adim-btn birincil');
     btn.href = playUrl;
     btn.target = '_blank';
     btn.rel = 'noopener noreferrer';
     btn.appendChild(el('span', 'adim-no', '▶'));
     const y = el('div', 'adim-yazi');
-    y.appendChild(el('strong', '', "Google Play'den Hemen İndir"));
-    y.appendChild(el('span', '', `${secili.ad} • Ücretsiz`));
+    y.appendChild(el('strong', '', m.uretimBaslik));
+    y.appendChild(el('span', '', adYerlestir(m.uretimAlt, uygulamaAdiSec(secili, dil))));
     btn.appendChild(y);
     btn.appendChild(el('span', 'adim-ok', '↗'));
     kutu.appendChild(btn);
@@ -52,7 +55,7 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
       el(
         'p',
         'adim-aciklama',
-        'Pingel kapalı test uygulamalarının tamamına tek seferde erişmek için Google test grubumuza katıl, ardından aşağıdaki dilediğin uygulamayı Google Play’den hemen indir.'
+        m.vitrinAciklama
       )
     );
     if (grupUrl) {
@@ -63,15 +66,15 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
       btn.addEventListener('click', onGrubaTikla);
       btn.appendChild(el('span', 'adim-no', katildi ? '✓' : '1'));
       const y = el('div', 'adim-yazi');
-      y.appendChild(el('strong', '', katildi ? 'Pingel Test Grubuna Katıldın' : '1. Adım: Pingel Test Grubuna Katıl'));
-      y.appendChild(el('span', '', 'Tek tıkla katıl — tüm kapalı test uygulamalarımız anında açılır'));
+      y.appendChild(el('strong', '', katildi ? m.vitrinKatildi : m.adim1));
+      y.appendChild(el('span', '', m.vitrinGrupAlt));
       btn.appendChild(y);
       btn.appendChild(el('span', 'adim-ok', '↗'));
       kutu.appendChild(btn);
     }
     if (!katildi) {
       const satir = el('div', 'zaten-satir');
-      const zaten = el('button', 'zaten-btn', 'Gruba daha önce katıldım');
+      const zaten = el('button', 'zaten-btn', m.zatenKatildim);
       zaten.type = 'button';
       zaten.addEventListener('click', onGrubaTikla);
       satir.appendChild(zaten);
@@ -85,7 +88,7 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
       el(
         'p',
         'adim-aciklama',
-        `${secili.kisaAd || secili.ad} mobil uygulaması son hazırlık aşamasında. Test grubumuza şimdiden katılırsan açıldığı anda ilk deneyen sen olursun — aşağıdaki diğer uygulamalarımızı ise hemen indirebilirsin.`
+        adYerlestir(m.taslakAciklama, kisaAd)
       )
     );
     if (grupUrl) {
@@ -96,8 +99,8 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
       btn.addEventListener('click', onGrubaTikla);
       btn.appendChild(el('span', 'adim-no', katildi ? '✓' : '1'));
       const y = el('div', 'adim-yazi');
-      y.appendChild(el('strong', '', katildi ? 'Erken Erişim Grubuna Katıldın' : 'Pingel Erken Erişim Grubuna Katıl'));
-      y.appendChild(el('span', '', 'Tek tıkla katıl — hem Belli Olur açılınca hem diğer uygulamalarımızda anında erişim'));
+      y.appendChild(el('strong', '', katildi ? m.taslakKatildi : m.taslakKatil));
+      y.appendChild(el('span', '', adYerlestir(m.taslakGrupAlt, kisaAd)));
       btn.appendChild(y);
       btn.appendChild(el('span', 'adim-ok', '↗'));
       kutu.appendChild(btn);
@@ -109,7 +112,7 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
     el(
       'p',
       'adim-aciklama',
-      'Google Play kapalı test kuralı gereği 2 hızlı adımda indir: önce test grubumuza tek tıkla katıl, ardından Play Store bağlantısına tıkla.'
+      m.testAciklama
     )
   );
   const liste = el('div', 'adim-liste');
@@ -122,8 +125,8 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
     a1.addEventListener('click', onGrubaTikla);
     a1.appendChild(el('span', 'adim-no', katildi ? '✓' : '1'));
     const y1 = el('div', 'adim-yazi');
-    y1.appendChild(el('strong', '', katildi ? 'Test Grubuna Katıldın (Grubu Gör)' : '1. Adım: Pingel Test Grubuna Katıl'));
-    y1.appendChild(el('span', '', 'Açılan Google sayfasında "Gruba katıl" de — tüm uygulamalarımız anında açılır'));
+    y1.appendChild(el('strong', '', katildi ? m.testKatildi : m.adim1));
+    y1.appendChild(el('span', '', m.adim1Alt));
     a1.appendChild(y1);
     a1.appendChild(el('span', 'adim-ok', '↗'));
     liste.appendChild(a1);
@@ -136,8 +139,8 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
     a2.rel = 'noopener noreferrer';
     a2.appendChild(el('span', 'adim-no', '2'));
     const y2 = el('div', 'adim-yazi');
-    y2.appendChild(el('strong', '', "2. Adım: Google Play'den İndir"));
-    y2.appendChild(el('span', '', 'Gruba katıldıktan sonra "Test kullanıcısı ol" deyip uygulamayı indir'));
+    y2.appendChild(el('strong', '', m.adim2));
+    y2.appendChild(el('span', '', m.adim2Alt));
     a2.appendChild(y2);
     a2.appendChild(el('span', 'adim-ok', '↗'));
     liste.appendChild(a2);
@@ -147,7 +150,7 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
 
   if (!katildi) {
     const satir = el('div', 'zaten-satir');
-    const zaten = el('button', 'zaten-btn', 'Gruba daha önce katıldım');
+    const zaten = el('button', 'zaten-btn', m.zatenKatildim);
     zaten.type = 'button';
     zaten.addEventListener('click', onGrubaTikla);
     satir.appendChild(zaten);
@@ -157,7 +160,8 @@ function aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }) {
   return kutu;
 }
 
-export function modalIcerikDoldur(modal, { katalog, secili, katildi, onKapat, onGrubaTikla, onUygulamaSec }) {
+export function modalIcerikDoldur(modal, { katalog, secili, katildi, dil, onKapat, onGrubaTikla, onUygulamaSec }) {
+  const m = metinSec(dil);
   modal.textContent = '';
 
   const ust = el('div', 'modal-ust');
@@ -167,7 +171,7 @@ export function modalIcerikDoldur(modal, { katalog, secili, katildi, onKapat, on
 
   const kapat = el('button', 'modal-kapat', '×');
   kapat.type = 'button';
-  kapat.setAttribute('aria-label', 'Pencereyi kapat');
+  kapat.setAttribute('aria-label', m.pencereKapat);
   kapat.addEventListener('click', onKapat);
   ust.appendChild(kapat);
 
@@ -176,31 +180,32 @@ export function modalIcerikDoldur(modal, { katalog, secili, katildi, onKapat, on
   if (anaIkonUrl) {
     const img = el('img', 'ana-ikon');
     img.src = anaIkonUrl;
-    img.alt = secili.ad;
+    img.alt = uygulamaAdiSec(secili, dil);
     img.width = 68;
     img.height = 68;
     ana.appendChild(img);
   }
   const anaMetin = el('div');
-  anaMetin.appendChild(el('span', 'ana-etiket', durumEtiketi(secili.durum)));
-  const h2 = el('h2', 'ana-baslik', secili.ad);
+  anaMetin.appendChild(el('span', 'ana-etiket', durumEtiketi(secili.durum, m)));
+  const h2 = el('h2', 'ana-baslik');
+  h2.appendChild(el('bdi', '', uygulamaAdiSec(secili, dil)));
   h2.id = 'pingel-modal-baslik';
   anaMetin.appendChild(h2);
-  anaMetin.appendChild(el('p', 'ana-alt', secili.altBaslik || ''));
+  anaMetin.appendChild(el('p', 'ana-alt', altBaslikSec(secili, dil)));
   ana.appendChild(anaMetin);
   ust.appendChild(ana);
   modal.appendChild(ust);
 
   const govde = el('div', 'modal-govde');
-  govde.appendChild(aksiyonKutusuOlustur({ katalog, secili, katildi, onGrubaTikla }));
+  govde.appendChild(aksiyonKutusuOlustur({ katalog, secili, katildi, dil, onGrubaTikla }));
 
   const digerleri = (katalog.uygulamalar || []).filter((u) => u.id !== secili.id);
   if (digerleri.length > 0) {
     const baslikSatir = el('div', 'diger-baslik-satir');
     baslikSatir.appendChild(
-      el('h3', 'diger-baslik', secili.durum === 'vitrin' ? 'Tüm Android Uygulamalarımız' : 'Diğer Uygulamalarımız')
+      el('h3', 'diger-baslik', secili.durum === 'vitrin' ? m.tumUygulamalar : m.digerUygulamalar)
     );
-    baslikSatir.appendChild(el('span', 'diger-ipucu', 'Tek grup üyeliği hepsini açar'));
+    baslikSatir.appendChild(el('span', 'diger-ipucu', m.tekGrup));
     govde.appendChild(baslikSatir);
 
     const izgara = el('div', 'diger-izgara');
@@ -231,11 +236,11 @@ export function modalIcerikDoldur(modal, { katalog, secili, katildi, onKapat, on
 
       const bilgi = el('div', 'mini-bilgi');
       const ustSatir = el('div', 'mini-ust');
-      ustSatir.appendChild(el('span', 'mini-ad', u.kisaAd || u.ad));
+      ustSatir.appendChild(el('bdi', 'mini-ad', u.kisaAd || u.ad));
       const durumSinif = ['uretim', 'kapali_test', 'taslak'].includes(u.durum) ? u.durum : 'taslak';
-      ustSatir.appendChild(el('span', `mini-durum ${durumSinif}`, kisaDurumEtiketi(u.durum)));
+      ustSatir.appendChild(el('span', `mini-durum ${durumSinif}`, kisaDurumEtiketi(u.durum, m)));
       bilgi.appendChild(ustSatir);
-      bilgi.appendChild(el('p', 'mini-alt', u.altBaslik || ''));
+      bilgi.appendChild(el('p', 'mini-alt', altBaslikSec(u, dil)));
       kart.appendChild(bilgi);
       izgara.appendChild(kart);
     }

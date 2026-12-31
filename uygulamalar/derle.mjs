@@ -20,6 +20,7 @@ const parcalar = [
   "  'use strict';",
   `  const VARSAYILAN_KATALOG = ${JSON.stringify(katalog)};`,
   moduluTemizle(join(dizin, 'src', 'veri.mjs')),
+  moduluTemizle(join(dizin, 'src', 'ceviri.mjs')),
   moduluTemizle(join(dizin, 'src', 'stil-bant.mjs')),
   moduluTemizle(join(dizin, 'src', 'stil-modal.mjs')),
   moduluTemizle(join(dizin, 'src', 'bant.mjs')),

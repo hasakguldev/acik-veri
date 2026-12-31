@@ -35,7 +35,7 @@ export function modalStilOlustur() {
 .modal-kapat {
   position: absolute;
   top: 14px;
-  right: 14px;
+  inset-inline-end: 14px;
   width: 34px;
   height: 34px;
   border-radius: 50%;
@@ -55,7 +55,7 @@ export function modalStilOlustur() {
   display: flex;
   align-items: center;
   gap: 16px;
-  padding-right: 34px;
+  padding-inline-end: 34px;
 }
 .ana-ikon {
   width: 68px;
@@ -103,7 +103,7 @@ export function modalStilOlustur() {
   color: var(--text);
   transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
   cursor: pointer;
-  text-align: left;
+  text-align: start;
 }
 .adim-btn:hover { transform: translateY(-1px); box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08); }
 .adim-btn:focus-visible { outline: 2px solid var(--p1); outline-offset: 2px; }
@@ -172,7 +172,7 @@ export function modalStilOlustur() {
 .mini-kart {
   appearance: none;
   font: inherit;
-  text-align: left;
+  text-align: start;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -215,7 +215,7 @@ export function modalStilOlustur() {
   to { opacity: 1; transform: translateY(0); }
 }
 @media (max-width: 600px) {
-  .bant-ic { padding: 8px 38px 8px 10px; gap: 6px; }
+  .bant-ic { padding-block: 8px; padding-inline: 10px 38px; gap: 6px; }
   .bant-metin { font-size: 12.5px; }
   .bant-rozet { display: none; }
   .kaplama { align-items: flex-end; padding: 0; }

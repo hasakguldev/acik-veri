@@ -9,6 +9,7 @@ import {
   siteKimliginiBul,
   yerelUygulamaIciMi,
 } from './veri.mjs';
+import { dilSec, dilYonu } from './ceviri.mjs';
 import { bantStilOlustur } from './stil-bant.mjs';
 import { modalStilOlustur } from './stil-modal.mjs';
 import { ustBantOlustur } from './bant.mjs';
@@ -30,9 +31,7 @@ export function baslat(varsayilanKatalog) {
 
     const pingelVitrin = {
       id: 'pingel',
-      ad: 'Pingel Android Uygulamaları',
       kisaAd: 'Pingel',
-      altBaslik: 'Google Play’de yayında ve erken erişimde olan tüm mobil uygulamalarımız',
       durum: 'vitrin',
       renk: '#8A2236',
       renk2: '#2563EB',
@@ -56,6 +55,7 @@ export function baslat(varsayilanKatalog) {
 
     let secili = aktifUygulama;
     let katildi = grubaKatildiMi();
+    let dil = dilSec();
 
     const kaplama = document.createElement('div');
     kaplama.className = 'kaplama';
@@ -70,10 +70,13 @@ export function baslat(varsayilanKatalog) {
     let sonTetik = null;
 
     const modalCiz = () => {
+      kaplama.lang = dil;
+      kaplama.dir = dilYonu(dil);
       modalIcerikDoldur(modal, {
         katalog,
         secili,
         katildi,
+        dil,
         onKapat: modalKapat,
         onGrubaTikla: () => {
           grubaKatildiKaydet();
@@ -130,21 +133,38 @@ export function baslat(varsayilanKatalog) {
       document.documentElement.style.setProperty('--pingel-bant-yukseklik', `${h}px`);
     };
 
-    const { bant, tetik } = ustBantOlustur({
-      katalog,
-      aktifUygulama,
-      onAc: () => modalAc(),
-      onKapat: () => {
-        duyuruKapatildiKaydet(siteId);
-        bant.hidden = true;
-        yukseklikGuncelle();
-      },
-    });
-    sonTetik = tetik;
-    if (bantKapali) bant.hidden = true;
-
-    shadow.appendChild(bant);
+    let bant = null;
+    const bantCiz = () => {
+      const eski = bant;
+      const yeni = ustBantOlustur({
+        katalog,
+        aktifUygulama,
+        dil,
+        onAc: () => modalAc(),
+        onKapat: () => {
+          duyuruKapatildiKaydet(siteId);
+          bant.hidden = true;
+          yukseklikGuncelle();
+        },
+      });
+      bant = yeni.bant;
+      sonTetik = yeni.tetik;
+      bant.hidden = eski ? eski.hidden : bantKapali;
+      if (eski) eski.replaceWith(bant);
+      else shadow.appendChild(bant);
+    };
+    bantCiz();
     shadow.appendChild(kaplama);
+
+    // Dilini sayfa açıkken değiştiren siteler (UnitVerse, Bebistan) için.
+    new MutationObserver(() => {
+      const yeniDil = dilSec();
+      if (yeniDil === dil) return;
+      dil = yeniDil;
+      bantCiz();
+      yukseklikGuncelle();
+      if (!kaplama.hidden) modalCiz();
+    }).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
     const ekle = () => {
       if (document.body) {
