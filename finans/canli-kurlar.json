@@ -1,13 +1,13 @@
 {
-  "son_guncelleme": "2026-12-31T14:01:44Z",
+  "son_guncelleme": "2026-12-31T21:14:28Z",
   "kaynak": "Yahoo Finance",
   "kurlar": {
-    "USDTRY": 51.765,
-    "EURTRY": 54.8719,
-    "GBPTRY": 65.8175,
+    "USDTRY": 51.8294,
+    "EURTRY": 54.611,
+    "GBPTRY": 65.6561,
     "GOLD": null,
     "SILVER": null,
-    "BTC": 50950.1484,
-    "BIST100": 11621.8398
+    "BTC": 49193.4219,
+    "BIST100": 11762.3896
   }
 }
