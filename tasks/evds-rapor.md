@@ -1,6 +1,6 @@
 # TCMB EVDS Tarihsel Fiyat Serileri Veri Çekme ve Zincirleme Raporu
 
-**Rapor Tarihi:** 2026-12-26 05:37:15
+**Rapor Tarihi:** 2027-01-02 05:50:53
 
 ## 1. Kimlik Doğrulama Yöntemi
 - **Çalışan Yöntem:** `key` HTTP Başlığı (Header) — `headers={'key': API_KEY}`
@@ -10,13 +10,13 @@
 ## 2. Kullanılan Seriler ve Tarih Aralıkları
 | Seri | Ad | EVDS Kodları / Yöntem | Başlangıç | Bitiş | Veri Noktası | 10^6 Bölme? |
 |---|---|---|---|---|---|---|
-| `usd` | ABD Doları | `TP.DK.USD.S.YTL` | 1980-01 | 2026-12 | 564 ay | Doğrudan YTL / Türetilmiş |
-| `eur` | Euro | `TP.DK.EUR.S.YTL` | 1999-01 | 2026-12 | 336 ay | Doğrudan YTL / Türetilmiş |
+| `usd` | ABD Doları | `TP.DK.USD.S.YTL` | 1980-01 | 2027-01 | 565 ay | Doğrudan YTL / Türetilmiş |
+| `eur` | Euro | `TP.DK.EUR.S.YTL` | 1999-01 | 2027-01 | 337 ay | Doğrudan YTL / Türetilmiş |
 | `altin` | Gram Altın | `TP.MK.D.AOF.Y + TP.ALTINPIYASA.AGORT03` | 1995-07 | 2026-12 | 378 ay | Doğrudan YTL / Türetilmiş |
 | `gumus` | Gram Gümüş | `TP.GUMUSPIYASA.KAP05 / KAP02` | 2018-07 | 2026-12 | 102 ay | Doğrudan YTL / Türetilmiş |
 | `benzin` | Benzin | `TP.TUKFIY2025.07222` | 2005-01 | 2026-11 | 263 ay | Doğrudan YTL / Türetilmiş |
 | `tufe` | TÜFE | `TP.FG.J0 (Zincirlenmiş)` | 1982-01 | 2026-01 | 529 ay | Doğrudan YTL / Türetilmiş |
-| `btc` | Bitcoin | `BTC-USD (Yahoo Finance)` | 2014-09 | 2026-12 | 148 ay | Doğrudan YTL / Türetilmiş |
+| `btc` | Bitcoin | `BTC-USD (Yahoo Finance)` | 2014-09 | 2027-01 | 149 ay | Doğrudan YTL / Türetilmiş |
 | `bist100` | Borsa İstanbul 100 | `XU100.IS (Yahoo Finance)` | 1997-07 | 2026-12 | 354 ay | Doğrudan YTL / Türetilmiş |
 
 ## 3. Gram Altın Türetme Metodolojisi
